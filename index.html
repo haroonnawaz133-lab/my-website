@@ -1,0 +1,3434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProHandyman Services | Professional Home Repairs Anywhere</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2A5CAA;
+            --primary-dark: #1A4A8A;
+            --primary-light: #4A7BCA;
+            --secondary: #FF8A00;
+            --secondary-dark: #E67E00;
+            --accent: #00B894;
+            --accent-dark: #00A085;
+            --dark: #2C3E50;
+            --dark-light: #4A658C;
+            --light: #F8F9FA;
+            --light-gray: #E9ECEF;
+            --gray: #6C757D;
+            --success: #28A745;
+            --danger: #DC3545;
+            --warning: #FFC107;
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.08);
+            --shadow: 0 5px 20px rgba(0,0,0,0.12);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.15);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: var(--dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-subtitle {
+            color: var(--secondary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-subtitle::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -5px;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            gap: 10px;
+            text-align: center;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(255,255,255,0.1);
+            transition: width 0.6s ease;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .btn-lg {
+            padding: 18px 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Admin Button */
+        .admin-toggle {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            z-index: 9999;
+            background: var(--dark);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            border: 2px solid var(--dark);
+        }
+
+        .admin-toggle:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* Admin Panel */
+        .admin-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 10000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .admin-panel {
+            position: fixed;
+            top: 0;
+            left: -450px;
+            width: 450px;
+            height: 100%;
+            background: white;
+            z-index: 10001;
+            transition: var(--transition);
+            box-shadow: 5px 0 30px rgba(0,0,0,0.2);
+            overflow-y: auto;
+        }
+
+        .admin-panel.active {
+            left: 0;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        .admin-header h2 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+
+        .close-admin {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-admin:hover {
+            background: rgba(255,255,255,0.3);
+            transform: rotate(90deg);
+        }
+
+        .admin-content {
+            padding: 30px;
+        }
+
+        .admin-section {
+            background: var(--light);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid var(--light-gray);
+            transition: var(--transition);
+        }
+
+        .admin-section:hover {
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-section h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .admin-section h3 i {
+            color: var(--secondary);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(42, 92, 170, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: #aaa;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-admin {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-admin-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .btn-admin-danger {
+            background: linear-gradient(135deg, var(--danger) 0%, #c82333 100%);
+        }
+
+        .btn-admin-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #e0a800 100%);
+        }
+
+        .item-list {
+            margin-top: 20px;
+        }
+
+        .item-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid var(--light-gray);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .item-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .item-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .item-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            color: white;
+            font-size: 14px;
+        }
+
+        .btn-icon-edit {
+            background: var(--warning);
+        }
+
+        .btn-icon-delete {
+            background: var(--danger);
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Admin Login */
+        .admin-login {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 10002;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .admin-login.active {
+            display: flex;
+        }
+
+        .login-box {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 50px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.5s ease;
+        }
+
+        .login-box h2 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .login-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 24px;
+        }
+
+        .login-note {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 15px;
+            background: var(--light);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 0;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--secondary);
+            transition: var(--transition);
+            border-radius: 3px;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+        }
+
+        nav a:hover::after,
+        nav a.active::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-contact {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            background: var(--light);
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .header-contact:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(42, 92, 170, 0.9) 0%, rgba(26, 74, 138, 0.9) 100%), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 200px 0 150px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 80px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .stat-text {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Services */
+        .services {
+            background: var(--light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            margin: 30px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .service-content {
+            padding: 0 30px 30px;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 25px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .service-price span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: normal;
+        }
+
+        /* How It Works */
+        .steps {
+            position: relative;
+        }
+
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 150px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: var(--light-gray);
+            z-index: 0;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            padding: 40px 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0 auto 25px;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+        }
+
+        .step h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Team */
+        .team {
+            background: var(--light);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-img img {
+            transform: scale(1.1);
+        }
+
+        .team-info {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .team-info h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+        }
+
+        .team-info p {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .team-experience {
+            display: inline-block;
+            padding: 6px 15px;
+            background: var(--light);
+            color: var(--gray);
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .team-contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .team-contact:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        /* Booking */
+        .booking {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .booking::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255,255,255,0.05);
+            transform: rotate(30deg);
+        }
+
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .booking-content h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+
+        .booking-content p {
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .booking-features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .booking-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .booking-features i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        .booking-form {
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .booking-form h3 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .form-group .form-control {
+            background: var(--light);
+            border-color: var(--light-gray);
+        }
+
+        .form-group .form-control:focus {
+            background: white;
+        }
+
+        /* Areas */
+        .areas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .area-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .area-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .area-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .area-info h3 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .area-info p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--light);
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--dark);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .testimonial-text::before,
+        .testimonial-text::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--secondary);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .testimonial-text::before {
+            top: -20px;
+            left: -10px;
+        }
+
+        .testimonial-text::after {
+            bottom: -40px;
+            right: -10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent);
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: var(--shadow-lg);
+            z-index: 999;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(15deg);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-col p {
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .contact-info i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            70% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Edit Mode Styles */
+        .edit-mode {
+            border: 2px solid var(--warning) !important;
+            position: relative;
+        }
+
+        .edit-mode::before {
+            content: 'Editing';
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: var(--warning);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+
+        .icon-selector {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .icon-option {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .icon-option:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .icon-option.selected {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                padding: 0 30px;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+            
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .steps-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .steps::before {
+                display: none;
+            }
+            
+            .form-row-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 150px 0 100px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+                margin-top: 50px;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-panel {
+                width: 100%;
+                left: -100%;
+            }
+            
+            .admin-toggle {
+                top: 20px;
+                left: 20px;
+                padding: 10px 15px;
+                font-size: 13px;
+            }
+            
+            .icon-selector {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 14px 28px;
+                width: 100%;
+            }
+            
+            .login-box {
+                padding: 30px;
+            }
+            
+            .icon-selector {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-30 {
+            margin-bottom: 30px;
+        }
+        
+        .mb-50 {
+            margin-bottom: 50px;
+        }
+        
+        .mt-30 {
+            margin-top: 30px;
+        }
+        
+        .mt-50 {
+            margin-top: 50px;
+        }
+        
+        .d-none {
+            display: none !important;
+        }
+        
+        .d-flex {
+            display: flex;
+        }
+        
+        .align-center {
+            align-items: center;
+        }
+        
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .w-100 {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Login Modal -->
+    <div class="admin-login" id="adminLogin">
+        <div class="login-box">
+            <div class="login-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2>Admin Login</h2>
+            <p style="color: var(--gray); margin-bottom: 30px;">Enter your password to access admin panel</p>
+            <div class="form-group">
+                <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" autocomplete="off">
+            </div>
+            <button class="btn btn-primary w-100" onclick="handleLogin()">Login</button>
+            <div class="login-note">
+                <i class="fas fa-info-circle"></i> First time? Use password: <strong>admin123</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2><i class="fas fa-cogs"></i> Admin Dashboard</h2>
+            <button class="close-admin" onclick="closeAdminPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="admin-content">
+            <!-- Business Info -->
+            <div class="admin-section">
+                <h3><i class="fas fa-building"></i> Business Information</h3>
+                <div class="form-group">
+                    <label>Business Name</label>
+                    <input type="text" id="businessName" class="form-control" placeholder="Your Business Name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="text" id="businessPhone" class="form-control" placeholder="Phone Number">
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="businessEmail" class="form-control" placeholder="Email Address">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <textarea id="businessAddress" class="form-control" placeholder="Full Address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>City/Region</label>
+                    <input type="text" id="businessCity" class="form-control" placeholder="City, Country">
+                </div>
+                <button class="btn-admin btn-admin-primary" onclick="saveBusinessInfo()">
+                    <i class="fas fa-save"></i> Save Information
+                </button>
+            </div>
+
+            <!-- WhatsApp Number -->
+            <div class="admin-section">
+                <h3><i class="fab fa-whatsapp"></i> WhatsApp Settings</h3>
+                <div class="form-group">
+                    <label>WhatsApp Number (without +)</label>
+                    <input type="text" id="whatsappNumber" class="form-control" placeholder="923001234567">
+                    <small style="color: var(--gray); margin-top: 5px; display: block;">Enter number without + sign</small>
+                </div>
+                <button class="btn-admin" onclick="updateWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Update WhatsApp
+                </button>
+            </div>
+
+            <!-- Website Content Management -->
+            <div class="admin-section">
+                <h3><i class="fas fa-edit"></i> Website Content</h3>
+                <div class="form-group">
+                    <label>Hero Title</label>
+                    <input type="text" id="heroTitleInput" class="form-control" placeholder="Main hero title">
+                </div>
+                <div class="form-group">
+                    <label>Hero Description</label>
+                    <textarea id="heroDescriptionInput" class="form-control" placeholder="Hero section description"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Services Description</label>
+                        <textarea id="servicesDescriptionInput" class="form-control" placeholder="Services section description"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Team Description</label>
+                        <textarea id="teamDescriptionInput" class="form-control" placeholder="Team section description"></textarea>
+                    </div>
+                </div>
+                <button class="btn-admin btn-admin-primary" onclick="saveWebsiteContent()">
+                    <i class="fas fa-save"></i> Save Content
+                </button>
+            </div>
+
+            <!-- Services Management -->
+            <div class="admin-section" id="servicesManagement">
+                <h3><i class="fas fa-tools"></i> Services Management</h3>
+                <div id="servicesList" class="item-list">
+                    <!-- Services will be loaded here -->
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Service Name</label>
+                        <input type="text" id="newServiceName" class="form-control" placeholder="e.g., Plumbing">
+                    </div>
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="text" id="newServicePrice" class="form-control" placeholder="e.g., Starting: $800">
+                    </div>
+                    <div class="form-group">
+                        <label>Icon</label>
+                        <select id="newServiceIcon" class="form-control">
+                            <option value="fa-tools">Tools</option>
+                            <option value="fa-faucet">Plumbing</option>
+                            <option value="fa-bolt">Electrical</option>
+                            <option value="fa-snowflake">AC</option>
+                            <option value="fa-paint-roller">Painting</option>
+                            <option value="fa-couch">Furniture</option>
+                            <option value="fa-wrench">Repair</option>
+                            <option value="fa-hammer">Carpentry</option>
+                            <option value="fa-broom">Cleaning</option>
+                            <option value="fa-shield-alt">Security</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="newServiceDesc" class="form-control" placeholder="Service description..."></textarea>
+                </div>
+                <div class="form-row">
+                    <button class="btn-admin btn-admin-warning" id="cancelEditServiceBtn" onclick="cancelEditService()" style="display: none;">
+                        <i class="fas fa-times"></i> Cancel Edit
+                    </button>
+                    <button class="btn-admin" id="serviceActionBtn" onclick="addService()">
+                        <i class="fas fa-plus"></i> Add New Service
+                    </button>
+                </div>
+            </div>
+
+            <!-- Workers Management -->
+            <div class="admin-section" id="workersManagement">
+                <h3><i class="fas fa-users"></i> Workers Management</h3>
+                <div id="workersList" class="item-list">
+                    <!-- Workers will be loaded here -->
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Worker Name</label>
+                        <input type="text" id="newWorkerName" class="form-control" placeholder="Full Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Position</label>
+                        <input type="text" id="newWorkerPosition" class="form-control" placeholder="e.g., Electrician">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Experience</label>
+                        <input type="text" id="newWorkerExperience" class="form-control" placeholder="e.g., 5 years experience">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="text" id="newWorkerPhone" class="form-control" placeholder="Phone Number">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <button class="btn-admin btn-admin-warning" id="cancelEditWorkerBtn" onclick="cancelEditWorker()" style="display: none;">
+                        <i class="fas fa-times"></i> Cancel Edit
+                    </button>
+                    <button class="btn-admin" id="workerActionBtn" onclick="addWorker()">
+                        <i class="fas fa-user-plus"></i> Add New Worker
+                    </button>
+                </div>
+            </div>
+
+            <!-- Service Areas -->
+            <div class="admin-section" id="areasManagement">
+                <h3><i class="fas fa-map-marker-alt"></i> Service Areas</h3>
+                <div id="areasList" class="item-list">
+                    <!-- Areas will be loaded here -->
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Area Name</label>
+                        <input type="text" id="newAreaName" class="form-control" placeholder="e.g., Downtown">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="newAreaDesc" class="form-control" placeholder="e.g., All sectors">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <button class="btn-admin btn-admin-warning" id="cancelEditAreaBtn" onclick="cancelEditArea()" style="display: none;">
+                        <i class="fas fa-times"></i> Cancel Edit
+                    </button>
+                    <button class="btn-admin" id="areaActionBtn" onclick="addArea()">
+                        <i class="fas fa-map-pin"></i> Add New Area
+                    </button>
+                </div>
+            </div>
+
+            <!-- Prices Management -->
+            <div class="admin-section">
+                <h3><i class="fas fa-dollar-sign"></i> Prices & Packages</h3>
+                <div class="form-group">
+                    <label>Default Currency</label>
+                    <select id="currencySelect" class="form-control">
+                        <option value="$">Dollar ($)</option>
+                        <option value="€">Euro (€)</option>
+                        <option value="£">Pound (£)</option>
+                        <option value="₹">Rupee (₹)</option>
+                        <option value="₨">PKR (₨)</option>
+                        <option value="¥">Yen (¥)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price Display Format</label>
+                    <input type="text" id="priceFormat" class="form-control" placeholder="e.g., Starting: {price}">
+                    <small style="color: var(--gray); margin-top: 5px; display: block;">Use {price} as placeholder for the amount</small>
+                </div>
+                <button class="btn-admin btn-admin-primary" onclick="updatePriceSettings()">
+                    <i class="fas fa-save"></i> Update Price Settings
+                </button>
+            </div>
+
+            <!-- Password Change -->
+            <div class="admin-section">
+                <h3><i class="fas fa-key"></i> Change Password</h3>
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="currentPassword" class="form-control" placeholder="Current Password">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>New Password</label>
+                        <input type="password" id="newPassword" class="form-control" placeholder="New Password">
+                    </div>
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm Password">
+                    </div>
+                </div>
+                <button class="btn-admin" onclick="changePassword()">
+                    <i class="fas fa-key"></i> Change Password
+                </button>
+            </div>
+
+            <!-- Backup & Restore -->
+            <div class="admin-section">
+                <h3><i class="fas fa-database"></i> Data Management</h3>
+                <div class="form-row">
+                    <button class="btn-admin" onclick="exportData()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="btn-admin btn-admin-warning" onclick="importData()">
+                        <i class="fas fa-upload"></i> Import Data
+                    </button>
+                    <button class="btn-admin btn-admin-danger" onclick="resetToDefaults()">
+                        <i class="fas fa-redo"></i> Reset to Defaults
+                    </button>
+                </div>
+                <input type="file" id="importFile" class="d-none" accept=".json">
+            </div>
+
+            <!-- Logout -->
+            <div class="admin-section">
+                <button class="btn-admin btn-admin-danger w-100" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Overlay -->
+    <div class="admin-overlay" id="adminOverlay" onclick="closeAdminPanel()"></div>
+
+    <!-- Admin Toggle Button -->
+    <div class="admin-toggle" onclick="openAdminPanel()">
+        <i class="fas fa-user-cog"></i> Admin
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="logo-text">
+                    <h1 id="headerBrand">ProHandyman Services</h1>
+                    <p id="headerTagline">Professional Home Services</p>
+                </div>
+            </a>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#team">Our Team</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="#areas">Areas</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-cta">
+                <a href="tel:03001234567" class="header-contact">
+                    <i class="fas fa-phone-alt"></i>
+                    <span id="headerPhone">0300-1234567</span>
+                </a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="animate-on-scroll" id="heroTitle">Professional Handyman Services</h1>
+                <p class="animate-on-scroll" id="heroDescription">Your one-stop solution for all home repair and maintenance needs. Professional, reliable, and affordable services for your home.</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-primary btn-lg animate-on-scroll">
+                        <i class="fas fa-calendar-check"></i> Book Online Now
+                    </a>
+                    <a href="https://wa.me/923001234567" class="btn btn-outline btn-lg animate-on-scroll" id="heroWhatsAppBtn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-text">Happy Clients</div>
+                    </div>
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-text">Emergency Service</div>
+                    </div>
+                    <div class="stat-item animate-on-scroll">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-text">Satisfaction Guarantee</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Services</span>
+                <h2 class="section-title">Professional Handyman Services</h2>
+                <p class="section-desc" id="servicesDescription">We provide comprehensive home repair and maintenance services with professional quality and affordable prices.</p>
+            </div>
+            
+            <div class="services-grid" id="servicesContainer">
+                <!-- Services will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="section team" id="team">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Experts</span>
+                <h2 class="section-title">Meet Our Professional Team</h2>
+                <p class="section-desc" id="teamDescription">Our skilled and experienced team of professionals ready to serve you with the highest quality workmanship.</p>
+            </div>
+            
+            <div class="team-grid" id="teamContainer">
+                <!-- Team members will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section steps" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Process</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-desc" id="processDescription">Simple 4-step process to get your repairs done quickly and efficiently.</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step animate-on-scroll">
+                    <div class="step-number">1</div>
+                    <h3>Contact Us</h3>
+                    <p>Call or WhatsApp us with your repair needs. We'll understand your requirements.</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">2</div>
+                    <h3>Get Quote</h3>
+                    <p>We'll provide a transparent quote with no hidden charges. Confirm the appointment.</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">3</div>
+                    <h3>Expert Service</h3>
+                    <p>Our professional technician will arrive on time and complete the job perfectly.</p>
+                </div>
+                <div class="step animate-on-scroll">
+                    <div class="step-number">4</div>
+                    <h3>Quality Check</h3>
+                    <p>We ensure 100% satisfaction with our work. 7-day service guarantee included.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section booking" id="booking">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-content">
+                    <h2 class="animate-on-scroll">Book Your Service Online</h2>
+                    <p class="animate-on-scroll" id="bookingDescription">Get 10% discount on your first online booking. Our technician will reach you within 24 hours.</p>
+                    
+                    <ul class="booking-features">
+                        <li class="animate-on-scroll"><i class="fas fa-check-circle"></i> 24/7 Emergency Service Available</li>
+                        <li class="animate-on-scroll"><i class="fas fa-check-circle"></i> Professional & Certified Technicians</li>
+                        <li class="animate-on-scroll"><i class="fas fa-check-circle"></i> 7-Day Service Guarantee</li>
+                        <li class="animate-on-scroll"><i class="fas fa-check-circle"></i> Transparent Pricing - No Hidden Costs</li>
+                        <li class="animate-on-scroll"><i class="fas fa-check-circle"></i> Same Day Service Available</li>
+                    </ul>
+                    
+                    <div class="animate-on-scroll">
+                        <a href="tel:03001234567" class="btn btn-secondary btn-lg" id="bookingPhoneBtn">
+                            <i class="fas fa-phone-alt"></i> Call Now: <span id="bookingPhone">0300-1234567</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="booking-form animate-on-scroll">
+                    <h3>Book Service Online</h3>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Phone Number" required>
+                        </div>
+                        <div class="form-group">
+                            <select class="form-control" id="serviceSelect" required>
+                                <option value="">Select Service</option>
+                                <!-- Services will be dynamically loaded -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Address" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="date" class="form-control" id="bookingDate" required>
+                            </div>
+                            <div class="form-group">
+                                <select class="form-control" id="bookingTime" required>
+                                    <option value="">Select Time</option>
+                                    <option value="9am-12pm">9:00 AM - 12:00 PM</option>
+                                    <option value="12pm-3pm">12:00 PM - 3:00 PM</option>
+                                    <option value="3pm-6pm">3:00 PM - 6:00 PM</option>
+                                    <option value="6pm-9pm">6:00 PM - 9:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-paper-plane"></i> Submit Booking
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section class="section" id="areas">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Coverage</span>
+                <h2 class="section-title">Our Service Areas</h2>
+                <p class="section-desc" id="areasDescription">We provide services in these areas and surrounding locations.</p>
+            </div>
+            
+            <div class="areas-grid" id="areasContainer">
+                <!-- Areas will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Testimonials</span>
+                <h2 class="section-title">What Our Clients Say</h2>
+                <p class="section-desc">Read what our satisfied customers have to say about our services.</p>
+            </div>
+            
+            <div class="testimonial-slider">
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-text">
+                        "Excellent service! The technician arrived on time and fixed my plumbing issue perfectly. Very professional and affordable. Highly recommended!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client">
+                        </div>
+                        <div class="author-info">
+                            <h4>Ahmed Raza</h4>
+                            <p>Downtown</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/923001234567" class="whatsapp-float" id="whatsappFloat" target="_blank">
+        <div class="whatsapp-pulse"></div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3 id="footerBrand">ProHandyman Services</h3>
+                    <p id="footerDescription">Professional home repair and maintenance services. Quality workmanship with affordable prices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> Services</a></li>
+                        <li><a href="#team"><i class="fas fa-chevron-right"></i> Our Team</a></li>
+                        <li><a href="#how-it-works"><i class="fas fa-chevron-right"></i> How It Works</a></li>
+                        <li><a href="#booking"><i class="fas fa-chevron-right"></i> Booking</a></li>
+                        <li><a href="#areas"><i class="fas fa-chevron-right"></i> Service Areas</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Address</strong>
+                                <p id="footerAddress">Main Street, Your City</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Phone</strong>
+                                <p id="footerPhone">0300-1234567</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong>
+                                <p id="footerEmail">info@prohandyman.com</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Working Hours</h3>
+                    <ul class="footer-links">
+                        <li><strong>Monday - Friday:</strong> 9:00 AM - 9:00 PM</li>
+                        <li><strong>Saturday:</strong> 9:00 AM - 6:00 PM</li>
+                        <li><strong>Sunday:</strong> 10:00 AM - 4:00 PM</li>
+                        <li><strong>Emergency:</strong> 24/7 Available</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; <span id="currentYear">2024</span> <span id="copyrightName">ProHandyman Services</span>. All rights reserved.</p>
+                <p style="margin-top: 10px; font-size: 0.9rem;" id="footerCity">Serving your city with excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================
+        // DATA MANAGEMENT SYSTEM
+        // ============================================
+        class DataManager {
+            constructor() {
+                // Default password for first login
+                this.defaultPassword = "admin123";
+                
+                // Check if this is first time setup
+                this.isFirstTime = !localStorage.getItem('handymanData');
+                
+                // Initialize with default data
+                this.data = this.isFirstTime ? this.getDefaultData() : this.loadData();
+                
+                // Save default data if first time
+                if (this.isFirstTime) {
+                    this.saveData();
+                }
+            }
+            
+            getDefaultData() {
+                return {
+                    // Admin password
+                    adminPassword: this.defaultPassword,
+                    
+                    // Business information
+                    businessInfo: {
+                        name: "ProHandyman Services",
+                        phone: "0300-1234567",
+                        email: "info@prohandyman.com",
+                        address: "Main Street, Your City",
+                        city: "Your City, Country",
+                        whatsapp: "923001234567"
+                    },
+                    
+                    // Price settings
+                    priceSettings: {
+                        currency: "$",
+                        format: "Starting: {price}"
+                    },
+                    
+                    // Website content
+                    websiteContent: {
+                        heroTitle: "Professional Handyman Services",
+                        heroDescription: "Your one-stop solution for all home repair and maintenance needs. Professional, reliable, and affordable services for your home.",
+                        servicesDescription: "We provide comprehensive home repair and maintenance services with professional quality and affordable prices.",
+                        teamDescription: "Our skilled and experienced team of professionals ready to serve you with the highest quality workmanship.",
+                        processDescription: "Simple 4-step process to get your repairs done quickly and efficiently.",
+                        bookingDescription: "Get 10% discount on your first online booking. Our technician will reach you within 24 hours.",
+                        areasDescription: "We provide services in these areas and surrounding locations."
+                    },
+                    
+                    // Services
+                    services: [
+                        {
+                            id: 1,
+                            name: "Plumbing",
+                            description: "Complete plumbing solutions including tap repairs, pipe leaks, toilet flush repairs, shower installations, and all plumbing emergencies.",
+                            price: "Starting: $800",
+                            icon: "fa-faucet"
+                        },
+                        {
+                            id: 2,
+                            name: "Electrical",
+                            description: "Professional electrical services including wiring, switch replacements, fan installations, lighting fixtures, and electrical repairs.",
+                            price: "Starting: $400",
+                            icon: "fa-bolt"
+                        },
+                        {
+                            id: 3,
+                            name: "AC Service",
+                            description: "Complete AC maintenance, gas refill, cleaning, repair, installation, and emergency AC services for all brands.",
+                            price: "Starting: $1,200",
+                            icon: "fa-snowflake"
+                        },
+                        {
+                            id: 4,
+                            name: "Painting",
+                            description: "Interior and exterior painting services, wall putty, texture painting, and complete home/office painting solutions.",
+                            price: "Starting: $3,000",
+                            icon: "fa-paint-roller"
+                        },
+                        {
+                            id: 5,
+                            name: "Furniture Assembly",
+                            description: "Professional furniture assembly services for new furniture, repair of existing furniture, and complete setup.",
+                            price: "Starting: $1,000",
+                            icon: "fa-couch"
+                        },
+                        {
+                            id: 6,
+                            name: "General Repair",
+                            description: "All general home repairs including door/window repairs, wall fixing, cabinet repairs, and miscellaneous home maintenance.",
+                            price: "Starting: $500",
+                            icon: "fa-tools"
+                        }
+                    ],
+                    
+                    // Workers
+                    workers: [
+                        {
+                            id: 1,
+                            name: "Ali Ahmed",
+                            position: "Master Plumber",
+                            experience: "8 years experience",
+                            phone: "0300-1111111"
+                        },
+                        {
+                            id: 2,
+                            name: "Hassan Raza",
+                            position: "Electrician",
+                            experience: "6 years experience",
+                            phone: "0300-2222222"
+                        },
+                        {
+                            id: 3,
+                            name: "Imran Khan",
+                            position: "AC Technician",
+                            experience: "5 years experience",
+                            phone: "0300-3333333"
+                        },
+                        {
+                            id: 4,
+                            name: "Shahid Iqbal",
+                            position: "Painter",
+                            experience: "7 years experience",
+                            phone: "0300-4444444"
+                        }
+                    ],
+                    
+                    // Service areas
+                    areas: [
+                        { id: 1, name: "Downtown", description: "Central business district" },
+                        { id: 2, name: "Uptown", description: "Residential and commercial area" },
+                        { id: 3, name: "Suburbs", description: "All surrounding suburbs" },
+                        { id: 4, name: "Industrial Zone", description: "Factory and industrial areas" },
+                        { id: 5, name: "Rural Areas", description: "Outskirts and villages" }
+                    ],
+                    
+                    // Testimonials
+                    testimonials: [
+                        {
+                            id: 1,
+                            text: "Excellent service! The technician arrived on time and fixed my plumbing issue perfectly. Very professional and affordable. Highly recommended!",
+                            name: "Ahmed Raza",
+                            location: "Downtown"
+                        }
+                    ]
+                };
+            }
+            
+            loadData() {
+                const savedData = localStorage.getItem('handymanData');
+                return savedData ? JSON.parse(savedData) : this.getDefaultData();
+            }
+            
+            saveData() {
+                localStorage.setItem('handymanData', JSON.stringify(this.data));
+                return true;
+            }
+            
+            getData() {
+                return this.data;
+            }
+            
+            updateBusinessInfo(info) {
+                this.data.businessInfo = { ...this.data.businessInfo, ...info };
+                return this.saveData();
+            }
+            
+            updateWebsiteContent(content) {
+                this.data.websiteContent = { ...this.data.websiteContent, ...content };
+                return this.saveData();
+            }
+            
+            updatePriceSettings(settings) {
+                this.data.priceSettings = { ...this.data.priceSettings, ...settings };
+                return this.saveData();
+            }
+            
+            addService(service) {
+                service.id = Date.now();
+                this.data.services.push(service);
+                return this.saveData();
+            }
+            
+            updateService(id, serviceData) {
+                const serviceIndex = this.data.services.findIndex(s => s.id === id);
+                if (serviceIndex !== -1) {
+                    this.data.services[serviceIndex] = { ...this.data.services[serviceIndex], ...serviceData };
+                    return this.saveData();
+                }
+                return false;
+            }
+            
+            removeService(id) {
+                this.data.services = this.data.services.filter(service => service.id !== id);
+                return this.saveData();
+            }
+            
+            addWorker(worker) {
+                worker.id = Date.now();
+                this.data.workers.push(worker);
+                return this.saveData();
+            }
+            
+            updateWorker(id, workerData) {
+                const workerIndex = this.data.workers.findIndex(w => w.id === id);
+                if (workerIndex !== -1) {
+                    this.data.workers[workerIndex] = { ...this.data.workers[workerIndex], ...workerData };
+                    return this.saveData();
+                }
+                return false;
+            }
+            
+            removeWorker(id) {
+                this.data.workers = this.data.workers.filter(worker => worker.id !== id);
+                return this.saveData();
+            }
+            
+            addArea(area) {
+                area.id = Date.now();
+                this.data.areas.push(area);
+                return this.saveData();
+            }
+            
+            updateArea(id, areaData) {
+                const areaIndex = this.data.areas.findIndex(a => a.id === id);
+                if (areaIndex !== -1) {
+                    this.data.areas[areaIndex] = { ...this.data.areas[areaIndex], ...areaData };
+                    return this.saveData();
+                }
+                return false;
+            }
+            
+            removeArea(id) {
+                this.data.areas = this.data.areas.filter(area => area.id !== id);
+                return this.saveData();
+            }
+            
+            updatePassword(newPassword) {
+                this.data.adminPassword = newPassword;
+                return this.saveData();
+            }
+            
+            verifyPassword(password) {
+                return password === this.data.adminPassword;
+            }
+            
+            exportData() {
+                const dataStr = JSON.stringify(this.data, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,' + encodeURIComponent(dataStr);
+                const exportFileDefaultName = 'handyman-data-backup.json';
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                document.body.appendChild(linkElement);
+                linkElement.click();
+                document.body.removeChild(linkElement);
+            }
+            
+            importData(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const importedData = JSON.parse(e.target.result);
+                            this.data = importedData;
+                            this.saveData();
+                            resolve(true);
+                        } catch (error) {
+                            reject(error);
+                        }
+                    };
+                    reader.readAsText(file);
+                });
+            }
+            
+            resetToDefaults() {
+                this.data = this.getDefaultData();
+                return this.saveData();
+            }
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        const dataManager = new DataManager();
+        let isAdminLoggedIn = false;
+        
+        // Edit mode trackers
+        let currentEditServiceId = null;
+        let currentEditWorkerId = null;
+        let currentEditAreaId = null;
+
+        // ============================================
+        // ADMIN PANEL FUNCTIONS
+        // ============================================
+        function handleLogin() {
+            const password = document.getElementById('loginPassword').value;
+            
+            if (dataManager.verifyPassword(password)) {
+                isAdminLoggedIn = true;
+                document.getElementById('adminLogin').classList.remove('active');
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('adminOverlay').style.display = 'block';
+                loadAdminData();
+                document.getElementById('loginPassword').value = '';
+                showNotification('Login successful!', 'success');
+            } else {
+                showNotification('Incorrect password!', 'error');
+            }
+        }
+
+        function openAdminPanel() {
+            if (isAdminLoggedIn) {
+                document.getElementById('adminPanel').classList.add('active');
+                document.getElementById('adminOverlay').style.display = 'block';
+                loadAdminData();
+            } else {
+                document.getElementById('adminLogin').classList.add('active');
+            }
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('adminOverlay').style.display = 'none';
+            // Cancel any edit modes
+            cancelEditService();
+            cancelEditWorker();
+            cancelEditArea();
+        }
+
+        function loadAdminData() {
+            const data = dataManager.getData();
+            
+            // Business info
+            document.getElementById('businessName').value = data.businessInfo.name;
+            document.getElementById('businessPhone').value = data.businessInfo.phone;
+            document.getElementById('businessEmail').value = data.businessInfo.email;
+            document.getElementById('businessAddress').value = data.businessInfo.address;
+            document.getElementById('businessCity').value = data.businessInfo.city;
+            document.getElementById('whatsappNumber').value = data.businessInfo.whatsapp;
+            
+            // Website content
+            document.getElementById('heroTitleInput').value = data.websiteContent.heroTitle;
+            document.getElementById('heroDescriptionInput').value = data.websiteContent.heroDescription;
+            document.getElementById('servicesDescriptionInput').value = data.websiteContent.servicesDescription;
+            document.getElementById('teamDescriptionInput').value = data.websiteContent.teamDescription;
+            
+            // Price settings
+            document.getElementById('currencySelect').value = data.priceSettings.currency;
+            document.getElementById('priceFormat').value = data.priceSettings.format;
+            
+            // Load services, workers, and areas
+            loadServicesList();
+            loadWorkersList();
+            loadAreasList();
+        }
+
+        function saveBusinessInfo() {
+            const businessInfo = {
+                name: document.getElementById('businessName').value,
+                phone: document.getElementById('businessPhone').value,
+                email: document.getElementById('businessEmail').value,
+                address: document.getElementById('businessAddress').value,
+                city: document.getElementById('businessCity').value
+            };
+            
+            if (dataManager.updateBusinessInfo(businessInfo)) {
+                updateWebsiteContent();
+                showNotification('Business information saved successfully!', 'success');
+            }
+        }
+
+        function saveWebsiteContent() {
+            const websiteContent = {
+                heroTitle: document.getElementById('heroTitleInput').value,
+                heroDescription: document.getElementById('heroDescriptionInput').value,
+                servicesDescription: document.getElementById('servicesDescriptionInput').value,
+                teamDescription: document.getElementById('teamDescriptionInput').value
+            };
+            
+            if (dataManager.updateWebsiteContent(websiteContent)) {
+                updateWebsiteContent();
+                showNotification('Website content saved successfully!', 'success');
+            }
+        }
+
+        function updateWhatsApp() {
+            const whatsappNumber = document.getElementById('whatsappNumber').value;
+            const data = dataManager.getData();
+            data.businessInfo.whatsapp = whatsappNumber;
+            dataManager.saveData();
+            updateWhatsAppLinks();
+            showNotification('WhatsApp number updated!', 'success');
+        }
+
+        function updatePriceSettings() {
+            const priceSettings = {
+                currency: document.getElementById('currencySelect').value,
+                format: document.getElementById('priceFormat').value
+            };
+            
+            if (dataManager.updatePriceSettings(priceSettings)) {
+                updateServices();
+                showNotification('Price settings updated!', 'success');
+            }
+        }
+
+        // ============================================
+        // SERVICES MANAGEMENT
+        // ============================================
+        function loadServicesList() {
+            const servicesList = document.getElementById('servicesList');
+            const data = dataManager.getData();
+            
+            servicesList.innerHTML = '';
+            
+            data.services.forEach(service => {
+                const item = document.createElement('div');
+                item.className = 'item-card';
+                item.innerHTML = `
+                    <div class="item-info">
+                        <h4><i class="fas ${service.icon}"></i> ${service.name}</h4>
+                        <p>${service.price}</p>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-icon btn-icon-edit" onclick="editService(${service.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-icon btn-icon-delete" onclick="deleteService(${service.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                servicesList.appendChild(item);
+            });
+        }
+
+        function addService() {
+            const name = document.getElementById('newServiceName').value;
+            const price = document.getElementById('newServicePrice').value;
+            const description = document.getElementById('newServiceDesc').value;
+            const icon = document.getElementById('newServiceIcon').value;
+            
+            if (!name || !price || !description) {
+                showNotification('Please fill all service fields!', 'error');
+                return;
+            }
+            
+            const newService = {
+                name: name,
+                price: price,
+                description: description,
+                icon: icon
+            };
+            
+            if (currentEditServiceId) {
+                // Update existing service
+                if (dataManager.updateService(currentEditServiceId, newService)) {
+                    showNotification('Service updated successfully!', 'success');
+                    cancelEditService();
+                }
+            } else {
+                // Add new service
+                if (dataManager.addService(newService)) {
+                    showNotification('Service added successfully!', 'success');
+                }
+            }
+            
+            loadServicesList();
+            updateServices();
+            resetServiceForm();
+        }
+
+        function editService(id) {
+            const data = dataManager.getData();
+            const service = data.services.find(s => s.id === id);
+            
+            if (service) {
+                document.getElementById('newServiceName').value = service.name;
+                document.getElementById('newServicePrice').value = service.price;
+                document.getElementById('newServiceDesc').value = service.description;
+                document.getElementById('newServiceIcon').value = service.icon;
+                
+                currentEditServiceId = id;
+                
+                // Update button
+                const btn = document.getElementById('serviceActionBtn');
+                btn.innerHTML = '<i class="fas fa-save"></i> Update Service';
+                btn.onclick = addService;
+                
+                // Show cancel button
+                document.getElementById('cancelEditServiceBtn').style.display = 'block';
+                
+                // Scroll to form
+                document.getElementById('newServiceName').scrollIntoView({ behavior: 'smooth' });
+                
+                // Add edit mode styling
+                document.getElementById('servicesManagement').classList.add('edit-mode');
+            }
+        }
+
+        function cancelEditService() {
+            currentEditServiceId = null;
+            resetServiceForm();
+            
+            // Reset button
+            const btn = document.getElementById('serviceActionBtn');
+            btn.innerHTML = '<i class="fas fa-plus"></i> Add New Service';
+            btn.onclick = addService;
+            
+            // Hide cancel button
+            document.getElementById('cancelEditServiceBtn').style.display = 'none';
+            
+            // Remove edit mode styling
+            document.getElementById('servicesManagement').classList.remove('edit-mode');
+        }
+
+        function deleteService(id) {
+            if (confirm('Are you sure you want to delete this service?')) {
+                if (id === currentEditServiceId) {
+                    cancelEditService();
+                }
+                if (dataManager.removeService(id)) {
+                    loadServicesList();
+                    updateServices();
+                    showNotification('Service deleted!', 'success');
+                }
+            }
+        }
+
+        function resetServiceForm() {
+            document.getElementById('newServiceName').value = '';
+            document.getElementById('newServicePrice').value = '';
+            document.getElementById('newServiceDesc').value = '';
+            document.getElementById('newServiceIcon').value = 'fa-tools';
+        }
+
+        // ============================================
+        // WORKERS MANAGEMENT
+        // ============================================
+        function loadWorkersList() {
+            const workersList = document.getElementById('workersList');
+            const data = dataManager.getData();
+            
+            workersList.innerHTML = '';
+            
+            data.workers.forEach(worker => {
+                const item = document.createElement('div');
+                item.className = 'item-card';
+                item.innerHTML = `
+                    <div class="item-info">
+                        <h4>${worker.name}</h4>
+                        <p>${worker.position} - ${worker.experience}</p>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-icon btn-icon-edit" onclick="editWorker(${worker.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-icon btn-icon-delete" onclick="deleteWorker(${worker.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                workersList.appendChild(item);
+            });
+        }
+
+        function addWorker() {
+            const name = document.getElementById('newWorkerName').value;
+            const position = document.getElementById('newWorkerPosition').value;
+            const experience = document.getElementById('newWorkerExperience').value;
+            const phone = document.getElementById('newWorkerPhone').value;
+            
+            if (!name || !position || !experience || !phone) {
+                showNotification('Please fill all worker fields!', 'error');
+                return;
+            }
+            
+            const newWorker = {
+                name: name,
+                position: position,
+                experience: experience,
+                phone: phone
+            };
+            
+            if (currentEditWorkerId) {
+                // Update existing worker
+                if (dataManager.updateWorker(currentEditWorkerId, newWorker)) {
+                    showNotification('Worker updated successfully!', 'success');
+                    cancelEditWorker();
+                }
+            } else {
+                // Add new worker
+                if (dataManager.addWorker(newWorker)) {
+                    showNotification('Worker added successfully!', 'success');
+                }
+            }
+            
+            loadWorkersList();
+            updateTeam();
+            resetWorkerForm();
+        }
+
+        function editWorker(id) {
+            const data = dataManager.getData();
+            const worker = data.workers.find(w => w.id === id);
+            
+            if (worker) {
+                document.getElementById('newWorkerName').value = worker.name;
+                document.getElementById('newWorkerPosition').value = worker.position;
+                document.getElementById('newWorkerExperience').value = worker.experience;
+                document.getElementById('newWorkerPhone').value = worker.phone;
+                
+                currentEditWorkerId = id;
+                
+                // Update button
+                const btn = document.getElementById('workerActionBtn');
+                btn.innerHTML = '<i class="fas fa-save"></i> Update Worker';
+                btn.onclick = addWorker;
+                
+                // Show cancel button
+                document.getElementById('cancelEditWorkerBtn').style.display = 'block';
+                
+                // Scroll to form
+                document.getElementById('newWorkerName').scrollIntoView({ behavior: 'smooth' });
+                
+                // Add edit mode styling
+                document.getElementById('workersManagement').classList.add('edit-mode');
+            }
+        }
+
+        function cancelEditWorker() {
+            currentEditWorkerId = null;
+            resetWorkerForm();
+            
+            // Reset button
+            const btn = document.getElementById('workerActionBtn');
+            btn.innerHTML = '<i class="fas fa-user-plus"></i> Add New Worker';
+            btn.onclick = addWorker;
+            
+            // Hide cancel button
+            document.getElementById('cancelEditWorkerBtn').style.display = 'none';
+            
+            // Remove edit mode styling
+            document.getElementById('workersManagement').classList.remove('edit-mode');
+        }
+
+        function deleteWorker(id) {
+            if (confirm('Are you sure you want to delete this worker?')) {
+                if (id === currentEditWorkerId) {
+                    cancelEditWorker();
+                }
+                if (dataManager.removeWorker(id)) {
+                    loadWorkersList();
+                    updateTeam();
+                    showNotification('Worker deleted!', 'success');
+                }
+            }
+        }
+
+        function resetWorkerForm() {
+            document.getElementById('newWorkerName').value = '';
+            document.getElementById('newWorkerPosition').value = '';
+            document.getElementById('newWorkerExperience').value = '';
+            document.getElementById('newWorkerPhone').value = '';
+        }
+
+        // ============================================
+        // AREAS MANAGEMENT
+        // ============================================
+        function loadAreasList() {
+            const areasList = document.getElementById('areasList');
+            const data = dataManager.getData();
+            
+            areasList.innerHTML = '';
+            
+            data.areas.forEach(area => {
+                const item = document.createElement('div');
+                item.className = 'item-card';
+                item.innerHTML = `
+                    <div class="item-info">
+                        <h4>${area.name}</h4>
+                        <p>${area.description}</p>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn-icon btn-icon-edit" onclick="editArea(${area.id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn-icon btn-icon-delete" onclick="deleteArea(${area.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                areasList.appendChild(item);
+            });
+        }
+
+        function addArea() {
+            const name = document.getElementById('newAreaName').value;
+            const description = document.getElementById('newAreaDesc').value;
+            
+            if (!name || !description) {
+                showNotification('Please fill all area fields!', 'error');
+                return;
+            }
+            
+            const newArea = {
+                name: name,
+                description: description
+            };
+            
+            if (currentEditAreaId) {
+                // Update existing area
+                if (dataManager.updateArea(currentEditAreaId, newArea)) {
+                    showNotification('Service area updated successfully!', 'success');
+                    cancelEditArea();
+                }
+            } else {
+                // Add new area
+                if (dataManager.addArea(newArea)) {
+                    showNotification('Service area added successfully!', 'success');
+                }
+            }
+            
+            loadAreasList();
+            updateAreas();
+            resetAreaForm();
+        }
+
+        function editArea(id) {
+            const data = dataManager.getData();
+            const area = data.areas.find(a => a.id === id);
+            
+            if (area) {
+                document.getElementById('newAreaName').value = area.name;
+                document.getElementById('newAreaDesc').value = area.description;
+                
+                currentEditAreaId = id;
+                
+                // Update button
+                const btn = document.getElementById('areaActionBtn');
+                btn.innerHTML = '<i class="fas fa-save"></i> Update Area';
+                btn.onclick = addArea;
+                
+                // Show cancel button
+                document.getElementById('cancelEditAreaBtn').style.display = 'block';
+                
+                // Scroll to form
+                document.getElementById('newAreaName').scrollIntoView({ behavior: 'smooth' });
+                
+                // Add edit mode styling
+                document.getElementById('areasManagement').classList.add('edit-mode');
+            }
+        }
+
+        function cancelEditArea() {
+            currentEditAreaId = null;
+            resetAreaForm();
+            
+            // Reset button
+            const btn = document.getElementById('areaActionBtn');
+            btn.innerHTML = '<i class="fas fa-map-pin"></i> Add New Area';
+            btn.onclick = addArea;
+            
+            // Hide cancel button
+            document.getElementById('cancelEditAreaBtn').style.display = 'none';
+            
+            // Remove edit mode styling
+            document.getElementById('areasManagement').classList.remove('edit-mode');
+        }
+
+        function deleteArea(id) {
+            if (confirm('Are you sure you want to delete this service area?')) {
+                if (id === currentEditAreaId) {
+                    cancelEditArea();
+                }
+                if (dataManager.removeArea(id)) {
+                    loadAreasList();
+                    updateAreas();
+                    showNotification('Service area deleted!', 'success');
+                }
+            }
+        }
+
+        function resetAreaForm() {
+            document.getElementById('newAreaName').value = '';
+            document.getElementById('newAreaDesc').value = '';
+        }
+
+        // ============================================
+        // OTHER ADMIN FUNCTIONS
+        // ============================================
+        function changePassword() {
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (!dataManager.verifyPassword(currentPassword)) {
+                showNotification('Current password is incorrect!', 'error');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                showNotification('New password must be at least 6 characters!', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showNotification('New passwords do not match!', 'error');
+                return;
+            }
+            
+            if (dataManager.updatePassword(newPassword)) {
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+                document.getElementById('confirmPassword').value = '';
+                showNotification('Password changed successfully!', 'success');
+            }
+        }
+
+        function exportData() {
+            dataManager.exportData();
+            showNotification('Data exported successfully!', 'success');
+        }
+
+        function importData() {
+            document.getElementById('importFile').click();
+        }
+
+        function resetToDefaults() {
+            if (confirm('Are you sure you want to reset all data to defaults? This cannot be undone.')) {
+                if (dataManager.resetToDefaults()) {
+                    showNotification('Data reset to defaults! Page will reload.', 'success');
+                    setTimeout(() => location.reload(), 1500);
+                }
+            }
+        }
+
+        document.getElementById('importFile').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            dataManager.importData(file)
+                .then(() => {
+                    showNotification('Data imported successfully! Page will reload.', 'success');
+                    setTimeout(() => location.reload(), 1500);
+                })
+                .catch(error => {
+                    showNotification('Error importing data. Invalid file format.', 'error');
+                    console.error(error);
+                });
+        });
+
+        function logout() {
+            isAdminLoggedIn = false;
+            closeAdminPanel();
+            showNotification('Logged out successfully!', 'success');
+        }
+
+        // ============================================
+        // WEBSITE UPDATE FUNCTIONS
+        // ============================================
+        function updateWebsiteContent() {
+            const data = dataManager.getData();
+            
+            // Update business info in header and footer
+            document.getElementById('headerBrand').textContent = data.businessInfo.name;
+            document.getElementById('headerTagline').textContent = "Professional Home Services";
+            document.getElementById('headerPhone').textContent = data.businessInfo.phone;
+            document.getElementById('footerBrand').textContent = data.businessInfo.name;
+            document.getElementById('footerDescription').textContent = "Professional home repair and maintenance services. Quality workmanship with affordable prices.";
+            document.getElementById('footerAddress').textContent = data.businessInfo.address;
+            document.getElementById('footerPhone').textContent = data.businessInfo.phone;
+            document.getElementById('footerEmail').textContent = data.businessInfo.email;
+            document.getElementById('footerCity').textContent = `Serving ${data.businessInfo.city} with excellence`;
+            document.getElementById('copyrightName').textContent = data.businessInfo.name;
+            
+            // Update website content
+            document.getElementById('heroTitle').textContent = data.websiteContent.heroTitle;
+            document.getElementById('heroDescription').textContent = data.websiteContent.heroDescription;
+            document.getElementById('servicesDescription').textContent = data.websiteContent.servicesDescription;
+            document.getElementById('teamDescription').textContent = data.websiteContent.teamDescription;
+            document.getElementById('processDescription').textContent = data.websiteContent.processDescription;
+            document.getElementById('bookingDescription').textContent = data.websiteContent.bookingDescription;
+            document.getElementById('areasDescription').textContent = data.websiteContent.areasDescription;
+            
+            // Update WhatsApp links
+            updateWhatsAppLinks();
+            
+            // Update services
+            updateServices();
+            
+            // Update team
+            updateTeam();
+            
+            // Update areas
+            updateAreas();
+            
+            // Update current year
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+        }
+
+        function updateWhatsAppLinks() {
+            const data = dataManager.getData();
+            const whatsappNumber = data.businessInfo.whatsapp;
+            
+            // Update all WhatsApp links
+            const whatsappLinks = document.querySelectorAll('[id*="whatsapp"], [id*="WhatsApp"]');
+            whatsappLinks.forEach(link => {
+                if (link.id) {
+                    link.href = `https://wa.me/${whatsappNumber}?text=Hello!%20I%20need%20handyman%20service`;
+                }
+            });
+            
+            // Update phone buttons
+            const phoneElements = document.querySelectorAll('[id*="Phone"], [href^="tel:"]');
+            phoneElements.forEach(el => {
+                if (el.href) {
+                    el.href = `tel:${data.businessInfo.phone}`;
+                }
+                if (el.id === 'bookingPhone') {
+                    el.textContent = data.businessInfo.phone;
+                }
+            });
+            
+            // Update WhatsApp float button
+            const whatsappFloat = document.getElementById('whatsappFloat');
+            if (whatsappFloat) {
+                whatsappFloat.href = `https://wa.me/${whatsappNumber}?text=Hello!%20I%20need%20handyman%20service`;
+            }
+        }
+
+        function updateServices() {
+            const data = dataManager.getData();
+            const servicesContainer = document.getElementById('servicesContainer');
+            const serviceSelect = document.getElementById('serviceSelect');
+            
+            // Clear containers
+            servicesContainer.innerHTML = '';
+            serviceSelect.innerHTML = '<option value="">Select Service</option>';
+            
+            // Add services to page
+            data.services.forEach(service => {
+                // Service card
+                const card = document.createElement('div');
+                card.className = 'service-card animate-on-scroll';
+                card.innerHTML = `
+                    <div class="service-icon">
+                        <i class="fas ${service.icon}"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>${service.name}</h3>
+                        <p>${service.description}</p>
+                        <div class="service-price">${service.price} <span>Per Service</span></div>
+                        <button class="btn btn-sm btn-primary" onclick="bookService('${service.name}')">
+                            <i class="fas fa-calendar"></i> Book Now
+                        </button>
+                    </div>
+                `;
+                servicesContainer.appendChild(card);
+                
+                // Service option in select
+                const option = document.createElement('option');
+                option.value = service.name;
+                option.textContent = service.name;
+                serviceSelect.appendChild(option);
+            });
+        }
+
+        function updateTeam() {
+            const data = dataManager.getData();
+            const teamContainer = document.getElementById('teamContainer');
+            
+            teamContainer.innerHTML = '';
+            
+            data.workers.forEach(worker => {
+                const card = document.createElement('div');
+                card.className = 'team-card animate-on-scroll';
+                card.innerHTML = `
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="${worker.name}">
+                    </div>
+                    <div class="team-info">
+                        <h3>${worker.name}</h3>
+                        <p>${worker.position}</p>
+                        <span class="team-experience">${worker.experience}</span>
+                        <a href="tel:${worker.phone}" class="team-contact">
+                            <i class="fas fa-phone-alt"></i> ${worker.phone}
+                        </a>
+                    </div>
+                `;
+                teamContainer.appendChild(card);
+            });
+        }
+
+        function updateAreas() {
+            const data = dataManager.getData();
+            const areasContainer = document.getElementById('areasContainer');
+            
+            areasContainer.innerHTML = '';
+            
+            data.areas.forEach(area => {
+                const card = document.createElement('div');
+                card.className = 'area-card animate-on-scroll';
+                card.innerHTML = `
+                    <div class="area-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="area-info">
+                        <h3>${area.name}</h3>
+                        <p>${area.description}</p>
+                    </div>
+                `;
+                areasContainer.appendChild(card);
+            });
+        }
+
+        function bookService(serviceName) {
+            const data = dataManager.getData();
+            const whatsappNumber = data.businessInfo.whatsapp;
+            const message = `Hello! I need ${serviceName} service. Please provide details and pricing.`;
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // ============================================
+        // UTILITY FUNCTIONS
+        // ============================================
+        function showNotification(message, type = 'info') {
+            // Remove existing notification
+            const existingNotification = document.querySelector('.notification');
+            if (existingNotification) {
+                existingNotification.remove();
+            }
+            
+            // Create notification
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div style="position:fixed; top:30px; right:30px; background:${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'}; color:white; padding:15px 25px; border-radius:10px; box-shadow:0 5px 20px rgba(0,0,0,0.2); z-index:10003; display:flex; align-items:center; gap:15px; animation:slideInRight 0.3s ease;">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+            
+            // Add animation styles
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideInRight {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOutRight {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        // ============================================
+        // INITIALIZATION ON LOAD
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize website content
+            updateWebsiteContent();
+            
+            // Set minimum date for booking
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').setAttribute('min', today);
+            
+            // Booking form submission
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const data = dataManager.getData();
+                const whatsappNumber = data.businessInfo.whatsapp;
+                
+                const name = this.querySelector('input[type="text"]').value;
+                const phone = this.querySelector('input[type="tel"]').value;
+                const service = document.getElementById('serviceSelect').value;
+                const address = this.querySelector('input[placeholder="Address"]').value;
+                const date = document.getElementById('bookingDate').value;
+                const time = document.getElementById('bookingTime').value;
+                
+                const message = `New Booking Request:%0A%0AName: ${name}%0APhone: ${phone}%0AService: ${service}%0AAddress: ${address}%0ADate: ${date}%0ATime: ${time}`;
+                
+                const whatsappURL = `https://wa.me/${whatsappNumber}?text=${message}`;
+                
+                window.open(whatsappURL, '_blank');
+                
+                // Reset form
+                this.reset();
+                document.getElementById('bookingDate').value = '';
+                document.getElementById('bookingTime').value = '';
+                
+                showNotification('Booking submitted! You will be redirected to WhatsApp.', 'success');
+            });
+            
+            // Mobile menu toggle
+            document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+                const navMenu = document.getElementById('navMenu');
+                navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+                navMenu.style.flexDirection = 'column';
+                navMenu.style.position = 'absolute';
+                navMenu.style.top = '100%';
+                navMenu.style.left = '0';
+                navMenu.style.width = '100%';
+                navMenu.style.background = 'white';
+                navMenu.style.padding = '20px';
+                navMenu.style.boxShadow = '0 10px 30px rgba(0,0,0,0.1)';
+                navMenu.style.borderRadius = '10px';
+                navMenu.style.zIndex = '1000';
+            });
+            
+            // Close mobile menu on click outside
+            document.addEventListener('click', function(e) {
+                const navMenu = document.getElementById('navMenu');
+                const mobileBtn = document.getElementById('mobileMenuBtn');
+                if (!navMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
+                    navMenu.style.display = 'none';
+                }
+            });
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('header');
+                if (window.scrollY > 100) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+                
+                // Update active nav link
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (window.scrollY >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Scroll animation
+                const elements = document.querySelectorAll('.animate-on-scroll');
+                
+                elements.forEach(element => {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.2;
+                    
+                    if (elementPosition < screenPosition) {
+                        element.classList.add('animated');
+                    }
+                });
+            });
+            
+            // Initial scroll trigger
+            window.dispatchEvent(new Event('scroll'));
+            
+            // Show first-time message if applicable
+            if (dataManager.isFirstTime) {
+                setTimeout(() => {
+                    showNotification('First time setup complete! Default password: admin123', 'info');
+                }, 1000);
+            }
+        });
+
+        // ============================================
+        // GLOBAL FUNCTIONS FOR HTML ONCLICK
+        // ============================================
+        window.handleLogin = handleLogin;
+        window.openAdminPanel = openAdminPanel;
+        window.closeAdminPanel = closeAdminPanel;
+        window.saveBusinessInfo = saveBusinessInfo;
+        window.saveWebsiteContent = saveWebsiteContent;
+        window.updateWhatsApp = updateWhatsApp;
+        window.updatePriceSettings = updatePriceSettings;
+        window.addService = addService;
+        window.editService = editService;
+        window.cancelEditService = cancelEditService;
+        window.deleteService = deleteService;
+        window.addWorker = addWorker;
+        window.editWorker = editWorker;
+        window.cancelEditWorker = cancelEditWorker;
+        window.deleteWorker = deleteWorker;
+        window.addArea = addArea;
+        window.editArea = editArea;
+        window.cancelEditArea = cancelEditArea;
+        window.deleteArea = deleteArea;
+        window.changePassword = changePassword;
+        window.exportData = exportData;
+        window.importData = importData;
+        window.resetToDefaults = resetToDefaults;
+        window.logout = logout;
+        window.bookService = bookService;
+    </script>
+</body>
+</html>
